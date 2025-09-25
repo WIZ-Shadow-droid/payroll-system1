@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payroll Result</title>
+  <style>
+    /* Futuristic design */
+    body { 
+      background: #121212; 
+      color: #fff; 
+      font-family: 'Roboto', sans-serif; 
+      padding: 20px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 2.5em;
+      text-align: center;
+      color: #00CFFF;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px #00CFFF, 0 0 30px #00CFFF;
+    }
+    .container {
+      background: linear-gradient(145deg, #2e2e2e, #1b1b1b);
+      padding: 30px;
+      border-radius: 15px;
+      width: 450px;
+      margin: 0 auto;
+      box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+      border: 1px solid #00CFFF;
+    }
+    .result {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1em;
+      padding: 10px;
+      background: #222;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .label {
+      color: #00CFFF;
+      font-weight: bold;
+    }
+    .footer {
+      text-align: center;
+      color: #666;
+      margin-top: 30px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <h2>Payroll Program - Result</h2>
+  <div class="container" id="resultContainer"></div>
+
+  <div class="footer">
+    <p>&copy; 2025 Payroll System - Futuristic Design</p>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('payrollData'));
+
+    if (data) {
+      const { id, lastName, firstName, middleName, position, rate, days } = data;
+      const grossPay = rate * days;
+
+      // Deductions
+      const sss = grossPay * 0.05;
+      const pagibig = grossPay * 0.03;
+      const philhealth = grossPay * 0.02;
+      const tax = grossPay * 0.05;
+
+      const totalDeduction = sss + pagibig + philhealth + tax;
+      const netPay = grossPay - totalDeduction;
+
+      const resultContainer = document.getElementById('resultContainer');
+
+      resultContainer.innerHTML = `
+        <div class="result"><span class="label">ID:</span> ${id}</div>
+        <div class="result"><span class="label">Name:</span> ${lastName}, ${firstName} ${middleName}</div>
+        <div class="result"><span class="label">Position:</span> ${position}</div>
+        <div class="result"><span class="label">Rate:</span> ₱${rate.toFixed(2)}</div>
+        <div class="result"><span class="label">Work Days:</span> ${days}</div>
+        <div class="result"><span class="label">Gross Pay:</span> ₱${grossPay.toFixed(2)}</div>
+        <hr>
+        <div class="result"><span class="label">SSS (5%):</span> ₱${sss.toFixed(2)}</div>
+        <div class="result"><span class="label">Pag-ibig (3%):</span> ₱${pagibig.toFixed(2)}</div>
+        <div class="result"><span class="label">Philhealth (2%):</span> ₱${philhealth.toFixed(2)}</div>
+        <div class="result"><span class="label">Tax (5%):</span> ₱${tax.toFixed(2)}</div>
+        <div class="result"><span class="label">Total Deductions:</span> ₱${totalDeduction.toFixed(2)}</div>
+        <hr>
+        <div class="result"><span class="label">Net Pay:</span> ₱${netPay.toFixed(2)}</div>
+      `;
+    } else {
+      document.getElementById('resultContainer').innerText = 'No data found. Please go back to the input page.';
+    }
+  </script>
+</body>
+</html>
